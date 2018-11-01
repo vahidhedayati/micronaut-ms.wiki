@@ -60,10 +60,8 @@ I was then able to proceed and repeat below:
 
 ```
 
-# minikube start
+minikube start
  
-minikube start --bootstrapper=localkube 
-
 kubectl config use-context minikube
 ``` 
 
