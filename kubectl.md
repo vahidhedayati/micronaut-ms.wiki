@@ -62,14 +62,3 @@ esteemed-squid-consul-server-2   0/1     Pending   0          14m
 
 `kubectl describe pods  esteemed-squid-consul-server-0`
 
-Version 3 appears to fail with following reasons - needs to be running to port forward it - currently pending:
-```
-
- Type     Reason            Age                   From               Message
-  ----     ------            ----                  ----               -------
-  Warning  FailedScheduling  22m                   default-scheduler  persistentvolumeclaim "data-esteemed-squid-consul-server-0" not found
-  Warning  FailedScheduling  22m (x3 over 22m)     default-scheduler  pod has unbound PersistentVolumeClaims
-  Warning  FailedScheduling  6m48s (x55 over 22m)  default-scheduler  0/1 nodes are available: 1 node(s) didn't match pod affinity/anti-affinity, 1 node(s) didn't satisfy existing pods anti-affinity rules.
-  Warning  FailedScheduling  21s (x6 over 52s)     default-scheduler  0/1 nodes are available: 1 node(s) didn't match pod affinity/anti-affinity, 1 node(s) didn't satisfy existing pods anti-affinity rules.
-
-```
