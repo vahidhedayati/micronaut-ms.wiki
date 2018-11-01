@@ -510,5 +510,48 @@ Address 1: 10.100.160.246 zipkin-deployment.default.svc.cluster.local
 
 ``` 
 
+Now 
+https://github.com/helm/charts/issues/1289
+
+As the intention of this post is not setting a real cluster, I will just modify the helm settings to use only one node instead of 3, therefore a quorum of single node would be enough for our exercise
+
+```
+# Go to the directory where we cloned Helm chart
+cd consul-helm
+# Modify values.yaml so
+# server:
+#  enabled: "-"
+#  image: null
+#  replicas: 1
+#  bootstrapExpect: 1 # Should <= replicas count
+#  storage: 10Gi
+
+# Delete consul 
+$ helm del --purge consul
+# Upgrade Helm so Consul is installed with only 1 server
+$ helm install --name consul ./
+```
+
+```
+kubectl delete deployment billing-deployment
+$ kubectl delete deployment waiter-deployment
+$ kubectl apply -f waiter.yaml
+$ kubectl apply -f billing.yaml
+```
 
 
+```kubectl get pods ```
+
+output
+````
+NAME                                  READY   STATUS    RESTARTS   AGE
+billing-deployment-6bf9dcdb5f-rl5tq   1/1     Running   0          1m
+consul-server-0                       1/1     Running   0          2m
+curl-775f9567b5-dcx6l                 1/1     Running   1          47m
+linting-starfish-consul-kv7cs         0/1     Running   0          1h
+linting-starfish-consul-server-0      0/1     Pending   0          1h
+linting-starfish-consul-server-1      0/1     Running   0          1h
+linting-starfish-consul-server-2      0/1     Pending   0          1h
+waiter-deployment-6955db4db4-xjfhl    1/1     Running   0          1m
+zipkin-deployment-5bf954f879-mx9gt    1/1     Running   0          1h
+```
