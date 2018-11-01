@@ -310,7 +310,6 @@ Removing intermediate container 6a19fc66613e
 Successfully built aa3636d0bc39
 ``` 
 
-
 ``` 
 cd ../beer-waiter/
 sudo docker build -t beer-waiter .
@@ -381,16 +380,77 @@ Removing intermediate container 7166e3919e45
 Successfully built 5f58db6ed83c
 ``` 
 
+```
+cd ../frontend/react/
+sudo docker build -t react .
+```
+
+output
+```
+Sending build context to Docker daemon 116.6 MB
+Step 1/6 : FROM node:latest
+ ---> d0d12094f6ab
+Step 2/6 : RUN mkdir -p /usr/src/app
+ ---> Using cache
+ ---> 7276c903527f
+Step 3/6 : WORKDIR /usr/src/app
+ ---> Using cache
+ ---> 50df5a7e0f00
+Step 4/6 : COPY package.json /usr/src/app/
+ ---> 0f51396fe433
+Removing intermediate container 7b19e1526406
+Step 5/6 : RUN npm install
+ ---> Running in f8f67a40c6ff
+npm WARN deprecated browserslist@2.11.3: Browserslist 2 could fail on reading Browserslist >3.0 config used in other tools.
+npm WARN deprecated browserslist@1.7.7: Browserslist 2 could fail on reading Browserslist >3.0 config used in other tools.
+npm WARN deprecated circular-json@0.3.3: CircularJSON is in maintenance only, flatted is its successor.
+
+> uglifyjs-webpack-plugin@0.4.6 postinstall /usr/src/app/node_modules/uglifyjs-webpack-plugin
+> node lib/post_install.js
+
+npm notice created a lockfile as package-lock.json. You should commit this file.
+npm WARN ajv-keywords@3.2.0 requires a peer of ajv@^6.0.0 but none is installed. You must install peer dependencies yourself.
+npm WARN optional SKIPPING OPTIONAL DEPENDENCY: fsevents@1.2.4 (node_modules/fsevents):
+npm WARN notsup SKIPPING OPTIONAL DEPENDENCY: Unsupported platform for fsevents@1.2.4: wanted {"os":"darwin","arch":"any"} (current: {"os":"linux","arch":"x64"})
+
+added 1325 packages from 745 contributors and audited 13656 packages in 32.179s
+found 0 vulnerabilities
+
+ ---> ecd011d15937
+Removing intermediate container f8f67a40c6ff
+Step 6/6 : CMD npm start
+ ---> Running in 7f78eefedf10
+ ---> 74d13731a741
+Removing intermediate container 7f78eefedf10
+Successfully built 74d13731a741
+```
+
+
+
+
+
+
+
 ``` 
 sudo docker images
 ``` 
 output
 ``` 
 REPOSITORY            TAG                    IMAGE ID            CREATED             SIZE
-beer-front            latest                 5f58db6ed83c        3 minutes ago       150 MB
-beer-stock            latest                 f24cb0bc00bb        3 minutes ago       148 MB
-beer-waiter           latest                 e2b8644dbf6b        4 minutes ago       148 MB
-beer-billing          latest                 aa3636d0bc39        5 minutes ago       148 MB
+sudo docker images
+REPOSITORY                   TAG                    IMAGE ID            CREATED             SIZE
+react                        latest                 74d13731a741        3 minutes ago       848 MB
+vahidhedayati/beer-react     1.0                    74d13731a741        3 minutes ago       848 MB
+beer-front                   latest                 5f58db6ed83c        2 hours ago         150 MB
+vahidhedayati/beer-front     1.0                    5f58db6ed83c        2 hours ago         150 MB
+beer-stock                   latest                 f24cb0bc00bb        2 hours ago         148 MB
+vahidhedayati/beer-stock     1.0                    f24cb0bc00bb        2 hours ago         148 MB
+beer-waiter                  latest                 e2b8644dbf6b        2 hours ago         148 MB
+vahidhedayati/beer-waiter    1.0                    e2b8644dbf6b        2 hours ago         148 MB
+beer-billing                 latest                 aa3636d0bc39        2 hours ago         148 MB
+vahidhedayati/beer-billing   1.0                    aa3636d0bc39        2 hours ago         148 MB
+openzipkin/zipkin            latest                 458ff0e55eef        2 weeks ago         147 MB
+
 ``` 
 
 ``` 
@@ -426,6 +486,12 @@ The push refers to a repository [docker.io/vahidhedayati/beer-billing]
 5b40c5fb5220: Mounted from library/openjdk 
 717b092b8c86: Mounted from library/consul 
 1.0: digest: sha256:60f7cb1e32b18b1cab06742c589b75ee132d4db2868003d2c15bb382f08b29a7 size: 1369
+```
+
+
+```
+sudo docker tag react vahidhedayati/beer-react:1.0 
+micronaut-ms/frontend/react$ sudo docker push vahidhedayati/beer-react:1.0
 ```
 
 
@@ -468,6 +534,8 @@ kubectl delete deployment waiter-deployment
 kubectl apply -f waiter.yaml 
 kubectl apply -f stock.yaml 
 kubectl apply -f front.yaml 
+kubectl apply -f react.yaml 
+
 ``` 
 
 
