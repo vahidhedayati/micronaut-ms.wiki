@@ -1,3 +1,8 @@
+This is trying to follow https://mfarache.github.io/mfarache/Deploying-Micronaut-Kubernetes/
+
+which has been done on mac - the following instructions are done an Ubuntu based Linux machine
+
+
 Docker needs to be installed
 ```
 apt-get install docker
