@@ -618,16 +618,21 @@ $ kubectl apply -f billing.yaml
 
 output
 ```
+ kubectl get pods
 NAME                                  READY   STATUS    RESTARTS   AGE
-billing-deployment-6bf9dcdb5f-rl5tq   1/1     Running   0          1m
-consul-server-0                       1/1     Running   0          2m
-curl-775f9567b5-dcx6l                 1/1     Running   1          47m
-linting-starfish-consul-kv7cs         0/1     Running   0          1h
-linting-starfish-consul-server-0      0/1     Pending   0          1h
-linting-starfish-consul-server-1      0/1     Running   0          1h
-linting-starfish-consul-server-2      0/1     Pending   0          1h
-waiter-deployment-6955db4db4-xjfhl    1/1     Running   0          1m
-zipkin-deployment-5bf954f879-mx9gt    1/1     Running   0          1h
+billing-deployment-6bf9dcdb5f-rl5tq   1/1     Running   3          58m
+consul-server-0                       1/1     Running   2          59m
+curl-775f9567b5-dcx6l                 1/1     Running   3          1h
+front-deployment-544f98d948-lvq6j     1/1     Running   1          6m
+linting-starfish-consul-kv7cs         0/1     Running   2          2h
+linting-starfish-consul-server-0      0/1     Pending   0          2h
+linting-starfish-consul-server-1      0/1     Running   2          2h
+linting-starfish-consul-server-2      0/1     Pending   0          2h
+react-deployment-5bfbbb7f56-qf6ch     1/1     Running   1          6m
+stock-deployment-57979bf6d8-v9tgg     1/1     Running   2          27m
+waiter-deployment-6955db4db4-xjfhl    1/1     Running   2          58m
+waiter-deployment-6955db4db4-xt766    1/1     Running   2          25m
+zipkin-deployment-5bf954f879-mx9gt    1/1     Running   3          2h
 ```
 
 image 
