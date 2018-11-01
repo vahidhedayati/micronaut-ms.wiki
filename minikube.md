@@ -555,3 +555,5 @@ linting-starfish-consul-server-2      0/1     Pending   0          1h
 waiter-deployment-6955db4db4-xjfhl    1/1     Running   0          1m
 zipkin-deployment-5bf954f879-mx9gt    1/1     Running   0          1h
 ```
+[[https://raw.githubusercontent.com/vahidhedayati/micronaut-ms/master/screenshots/minikube-dashboard.jpg|alt=minikube]]
+
