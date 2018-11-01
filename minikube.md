@@ -6,6 +6,8 @@ which has been done on mac - the following instructions are done an Ubuntu based
 Docker needs to be installed
 ```
 apt-get install docker
+ sudo apt install docker.io
+
 ```
 
 
