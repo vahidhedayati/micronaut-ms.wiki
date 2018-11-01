@@ -208,10 +208,12 @@ spec:
 ```
 
 `kubectl apply -f zipkin.yaml`
+
+
 output
-`
+```
 deployment.apps/zipkin-deployment created
-`
+```
 
 
 
@@ -243,10 +245,16 @@ status:
 ```
 
 `kubectl describe node minikube | grep IP` 
-  `InternalIP:  10.0.2.15`
+
+output
+```
+InternalIP:  10.0.2.15
+```
   
   
 `kubectl describe svc zipkin-deployment`
+
+output
 ```   
 Name:                     zipkin-deployment
 Namespace:                default
