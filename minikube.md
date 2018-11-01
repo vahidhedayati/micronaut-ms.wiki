@@ -466,7 +466,8 @@ kubectl delete deployment waiter-deployment
 
 ``` 
 kubectl apply -f waiter.yaml 
-
+kubectl apply -f stock.yaml 
+kubectl apply -f front.yaml 
 ``` 
 
 
