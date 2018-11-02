@@ -642,6 +642,14 @@ zipkin-deployment-5bf954f879-mx9gt    1/1     Running   3          2h
 kubectl expose pods/$(kubectl get pods |grep "react-deployment"|grep Running|awk '{print $1}') --type="NodePort" --port 3000
 ```
 
+```
+kubectl expose pods/$(kubectl get pods |grep "front-deployment"|grep Running|awk '{print $1}') --type="NodePort" --port 8080
+kubectl expose pods/$(kubectl get pods |grep "waiter-deployment"|grep Running|awk '{print $1}') --type="NodePort" --port 8084
+kubectl expose pods/$(kubectl get pods |grep "stock-deployment"|grep Running|awk '{print $1}') --type="NodePort" --port 8083
+kubectl expose pods/$(kubectl get pods |grep "billing-deployment"|grep Running|awk '{print $1}') --type="NodePort" --port 8085
+
+```
+
 
 Above exposes the port - also attempts to auto find the react-deployment from the pods - 
 
