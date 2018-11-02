@@ -7,7 +7,7 @@ Docker needs to be installed
 ```
 apt-get install docker
  sudo apt install docker.io
-
+sudo apt-get install virtualbox virtualbox-ext-pack
 ```
 
 
@@ -17,8 +17,8 @@ But you need to update the release version otherwise things wont work:
 
 ```
 #Installing VirtualBox
-echo "Installing VirtualBox........................"
-sudo apt-get install virtualbox
+#echo "Installing VirtualBox........................"
+#sudo apt-get install virtualbox
 
 #Installing kubectl https://kubernetes.io/docs/getting-started-guides/kubectl/
 echo "Installing kubectl..........................."
