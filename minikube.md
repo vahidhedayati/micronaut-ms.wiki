@@ -637,6 +637,33 @@ waiter-deployment-6955db4db4-xt766    1/1     Running   2          25m
 zipkin-deployment-5bf954f879-mx9gt    1/1     Running   3          2h
 ```
 
+
+```
+kubectl expose pods/$(kubectl get pods |grep "react-deployment"|grep Running|awk '{print $1}') --type="NodePort" --port 3000
+```
+
+
+Above exposes the port - also attempts to auto find the react-deployment from the pods - 
+
+
+````
+$ kubectl get svc
+NAME                               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                                                   AGE
+consul-dns                         ClusterIP   10.103.182.27    <none>        53/TCP,53/UDP                                                             20h
+consul-server                      ClusterIP   None             <none>        8500/TCP,8301/TCP,8301/UDP,8302/TCP,8302/UDP,8300/TCP,8600/TCP,8600/UDP   20h
+consul-ui                          ClusterIP   10.101.52.130    <none>        80/TCP                                                                    20h
+kubernetes                         ClusterIP   10.96.0.1        <none>        443/TCP                                                                   22h
+linting-starfish-consul-dns        ClusterIP   10.102.33.171    <none>        53/TCP,53/UDP                                                             22h
+linting-starfish-consul-server     ClusterIP   None             <none>        8500/TCP,8301/TCP,8301/UDP,8302/TCP,8302/UDP,8300/TCP,8600/TCP,8600/UDP   22h
+linting-starfish-consul-ui         ClusterIP   10.99.58.150     <none>        80/TCP                                                                    22h
+react-deployment-d9c74dc84-2jd5d   NodePort    10.108.212.211   <none>        3000:32178/TCP                                                            3m
+zipkin-deployment                  NodePort    10.100.160.246   <none>        9411:31193/TCP           
+```
+
+As you can see above the port exposure for react -  (At the moment this is not working :) ) - but updating the notes 
+
+
+
 image 
 
 ![minikube](https://raw.githubusercontent.com/vahidhedayati/micronaut-ms/master/screenshots/minikube-dashboard.jpg)
