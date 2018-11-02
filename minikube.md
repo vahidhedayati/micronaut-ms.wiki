@@ -671,6 +671,21 @@ zipkin-deployment                  NodePort    10.100.160.246   <none>        94
 As you can see above the port exposure for react -  (At the moment this is not working :) ) - but updating the notes 
 
 
+```
+minikube addons enable ingress
+kubectl apply -f stock-ingres.yml 
+
+kubectl apply -f front-ingres.yml 
+
+kubectl apply -f billing-ingres.yml 
+kubectl apply -f waiter-ingres.yml 
+
+```
+
+
+ VBoxManage setextradata "minikube" "VBoxInternal/Devices/pcnet/0/LUN#0/Config/guesthttp/Protocol" TCP
+VBoxManage setextradata "minikube" "VBoxInternal/Devices/pcnet/0/LUN#0/Config/guesthttp/GuestPort" 3000
+VBoxManage setextradata "minikube" "VBoxInternal/Devices/pcnet/0/LUN#0/Config/guesthttp/HostPort" 3000
 
 image 
 
