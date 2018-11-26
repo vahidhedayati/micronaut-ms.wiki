@@ -39,3 +39,7 @@ Address 1: 216.58.212.174 ams15s22-in-f174.1e100.net
 Address 2: 2a00:1450:4009:800::200e lhr25s11-in-x0e.1e100.net
 
 ```
+
+https://stackoverflow.com/questions/53282613/ideal-settings-for-kubernetes-dns-to-use-systemd-resolvd-entires
+
+As of Kubernetes v1.12, CoreDNS is the recommended DNS Server, replacing kube-dns. 
