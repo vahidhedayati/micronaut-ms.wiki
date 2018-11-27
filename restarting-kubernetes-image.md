@@ -28,6 +28,14 @@ This will force the image to be restarted - this happened a few times after runn
 
 Restarting image fixes the issue.
 
+Find and kill in 1 line :
+```
+sudo docker ps |grep stock|grep POD|awk '{print "sudo docker kill "$NF}'|/bin/sh
+k8s_POD_stock-9f77d5668-57t6x_default_82049913-f221-11e8-9436-0800273830e5_2
+$ sudo docker ps |grep front|grep POD|awk '{print "sudo docker kill "$NF}'|/bin/sh
+```
+
+
 
 
 Port forward issues
