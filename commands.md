@@ -1,0 +1,1 @@
+kubectl edit cm kube-dns -n kube-system
